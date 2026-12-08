@@ -51,6 +51,9 @@ export interface LoginResponse {
     organizationName?: string
     churchId?: number | null
     congregationId?: number | null
+    accessMainChurch?: boolean
+    linkedCongregationIds?: number[]
+    enabledModules?: string[]
     roles: string[]
     permissions: string[]
   }
@@ -78,6 +81,9 @@ export const authService = {
       organizationName: userData.organizationName,
       churchId: userData.churchId ?? undefined,
       congregationId: userData.congregationId ?? undefined,
+      accessMainChurch: userData.accessMainChurch ?? true,
+      linkedCongregationIds: userData.linkedCongregationIds || [],
+      enabledModules: userData.enabledModules,
       roles: userData.roles || [],
       permissions: userData.permissions || [],
       churches: [],
