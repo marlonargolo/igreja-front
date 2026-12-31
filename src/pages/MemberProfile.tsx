@@ -315,11 +315,7 @@ export default function MemberProfile() {
 
   function printCredencial() {
   if (!member) return
-  const logo = church?.logoUrl
-    ? (church.logoUrl.startsWith('http')
-        ? church.logoUrl
-        : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-    : null
+  const logo = church?.logoUrl || null
 
   const win = window.open('', '_blank', 'width=420,height=300')
   if (!win) return
@@ -368,11 +364,7 @@ export default function MemberProfile() {
 }
   function printFicha() {
   if (!member) return
-  const logo = church?.logoUrl
-    ? (church.logoUrl.startsWith('http')
-        ? church.logoUrl
-        : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-    : null
+  const logo = church?.logoUrl || null
 
   const win = window.open('', '_blank')
   if (!win) return
@@ -448,11 +440,7 @@ export default function MemberProfile() {
 
   function printCertificate() {
     if (!member || !certType) return
-    const logo = church?.logoUrl
-      ? (church.logoUrl.startsWith('http')
-          ? church.logoUrl
-          : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-      : null
+    const logo = church?.logoUrl || null
     const dateFmt = certForm.date ? new Date(certForm.date).toLocaleDateString('pt-BR') : '___/___/______'
 
     let body = ''
@@ -719,11 +707,7 @@ export default function MemberProfile() {
                   </p>
                 </div>
                 <Button onClick={() => {
-                  const logo = church?.logoUrl
-                    ? (church.logoUrl.startsWith('http')
-                        ? church.logoUrl
-                        : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-                    : null
+                  const logo = church?.logoUrl || null
                   const win = window.open('', '_blank')
                   if (!win) return
                   win.document.write(`
