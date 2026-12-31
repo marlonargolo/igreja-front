@@ -53,11 +53,7 @@ export default function Credenciais() {
     const win = window.open('', '_blank', 'width=900,height=700')
     if (!win) return
 
-    const logo = church?.logoUrl
-      ? (church.logoUrl.startsWith('http')
-          ? church.logoUrl
-          : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-      : null
+    const logo = church?.logoUrl || null
 
     const cards = toPrint.map(m => `
       <div class="card">

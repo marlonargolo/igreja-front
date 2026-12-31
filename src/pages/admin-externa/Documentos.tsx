@@ -33,7 +33,7 @@ interface Doc {
   createdAt: string
 }
 
-const FILES_BASE = 'http://2.24.80.229:3000'
+const FILES_BASE = ''
 
 export default function Documentos() {
   const showToast = useToast()

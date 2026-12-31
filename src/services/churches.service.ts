@@ -22,7 +22,10 @@ export interface Church {
   adminPassword?: string
 }
 
-export const FILES_BASE = 'http://2.24.80.229:3000'
+// Caminho relativo: resolve contra a origem da própria página (o Nginx já
+// proxeia /uploads/ e /api/ para o backend) — IP fixo quebra em produção
+// porque a porta do backend só aceita conexão local, não da internet.
+export const FILES_BASE = ''
 
 export function resolveLogoUrl(url?: string): string | undefined {
   if (!url) return undefined

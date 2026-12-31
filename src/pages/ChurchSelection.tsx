@@ -163,9 +163,7 @@ export default function ChurchSelection() {
               </div>
             ) : (
               churches.map(c => {
-                const logoUrl = c.logoUrl
-                  ? c.logoUrl.startsWith('http') ? c.logoUrl : `http://2.24.80.229:3000${c.logoUrl}`
-                  : null
+                const logoUrl = c.logoUrl || null
                 return (
                   <button key={c.id} onClick={() => select(c)}
                     className="group bg-white rounded-2xl border border-brand-100 shadow-card overflow-hidden hover:shadow-soft hover:-translate-y-0.5 transition-all text-left">

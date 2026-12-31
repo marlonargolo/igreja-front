@@ -37,11 +37,7 @@ export default function RelatoriosSecretaria() {
   const { local } = useConfig()
 
   // Logo da Igreja, embutido no cabeçalho de todos os relatórios impressos.
-  const logoUrl = church?.logoUrl
-    ? (church.logoUrl.startsWith('http')
-        ? church.logoUrl
-        : `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://2.24.80.229:3000'}${church.logoUrl}`)
-    : null
+  const logoUrl = church?.logoUrl || null
   function reportHeader(titulo: string) {
     return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
       ${logoUrl ? `<img src="${logoUrl}" onerror="this.style.display='none'" style="width:36px;height:36px;border-radius:6px;object-fit:cover" />` : ''}

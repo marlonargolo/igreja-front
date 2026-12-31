@@ -1,7 +1,7 @@
 // src/lib/http.ts
 import { ApiError, type ApiListParams, type ApiSuccess } from '@/types/api'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://2.24.80.229:3000/api'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 
 const ACCESS_TOKEN_KEY  = 'igrejahub_access_token'
 const REFRESH_TOKEN_KEY = 'igrejahub_refresh_token'
@@ -82,7 +82,7 @@ interface RequestOptions extends Omit<RequestInit, 'body'> {
 }
 
 function buildUrl(path: string, params?: Record<string, unknown>) {
-  const url = new URL(`${BASE_URL}${path}`)
+  const url = new URL(`${BASE_URL}${path}`, window.location.origin)
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {

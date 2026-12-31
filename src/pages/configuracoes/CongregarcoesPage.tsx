@@ -22,7 +22,7 @@ import { useApp } from '@/lib/AppContext'
 import { congregationsService, type Congregation } from '@/services/congregations.service'
 import { fetchAddressByCep, fetchCompanyByCnpj } from '@/services/externalApis.service'
 
-const FILES_BASE = 'http://2.24.80.229:3000'
+const FILES_BASE = ''
 
 function resolveImg(url?: string | null): string | undefined {
   if (!url) return undefined

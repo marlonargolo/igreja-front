@@ -29,7 +29,7 @@ interface Doc {
   congregationId?: number
 }
 
-const FILES_BASE = 'http://2.24.80.229:3000'
+const FILES_BASE = ''
 
 function formatSize(bytes?: number) {
   if (!bytes) return '—'

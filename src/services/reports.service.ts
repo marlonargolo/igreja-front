@@ -54,9 +54,8 @@ export const reportsService = {
   },
 
   async downloadUrl(id: string) {
-    const base = import.meta.env.VITE_API_BASE_URL ?? 'http://2.24.80.229:3000/api'
     const res = await http.get<ApiSuccess<ReportJob>>(`/reports/${id}/download`)
     if (!res.data.fileUrl) throw new Error('Relatório sem arquivo disponível.')
-    return new URL(res.data.fileUrl, base).href
+    return new URL(res.data.fileUrl, window.location.origin).href
   },
 }
